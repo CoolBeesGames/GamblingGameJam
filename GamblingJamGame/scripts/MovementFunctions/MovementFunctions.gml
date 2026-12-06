@@ -25,6 +25,7 @@ function collision(){
 	var pixelCheck = subPixel * sign(yVelocity);
 	if place_meeting(x,y+yVelocity+sign(yVelocity),obj_collision)
 	{
+		collisionAdditional(instance_place(x,y+yVelocity+sign(yVelocity),obj_collision).type)
 		if !place_meeting(x,y+pixelCheck,obj_collision)
 		{
 			y += pixelCheck;
@@ -34,13 +35,15 @@ function collision(){
 	var pixelCheck = subPixel * sign(xVelocity);
 	if place_meeting(x+xVelocity+sign(xVelocity),y,obj_collision)
 	{
+		collisionAdditional(instance_place(x+xVelocity+sign(xVelocity),y,obj_collision).type)
 		while !place_meeting(x+pixelCheck,y,obj_collision)
 		{
 			x += pixelCheck;
 		}
 		xVelocity = 0;
-		
-		movementState = movementStates.wallHang;
+		if movementState == movementStates.base && facingDirection ==  xMoveInput{
+			movementState = movementStates.wallHang;
+		}
 	}
 }
 function Jump(){
@@ -61,5 +64,25 @@ function WallJump(){
 		movementState = movementStates.wallJump;
 		wallJumpTimer = wallJumpTime;
 		facingDirection = -facingDirection;
+	}
+}
+
+enum CollisionType{
+	base,
+	damage,
+	sticky
+}
+
+function collisionAdditional(Type){
+	switch Type{
+		case CollisionType.base:
+			
+			break;
+		case CollisionType.damage:
+			game_end()
+			break;
+		case CollisionType.sticky:
+		
+			break;
 	}
 }

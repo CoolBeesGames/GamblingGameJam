@@ -9,13 +9,12 @@ switch(movementState)
 		}
 		Gravity();
 		Jump();
-		collision();
 		break;
 	case movementStates.wallHang:
-		yVelocity = 0;
-		if facingDirection !=  xMoveInput{
+		if -facingDirection ==  xMoveInput || !place_meeting(x+facingDirection, y, obj_collision){
 			movementState = movementStates.base;
 		}
+		yVelocity = wallSkid;
 		WallJump();
 		break;
 	case movementStates.wallJump:
@@ -24,10 +23,9 @@ switch(movementState)
 			movementState = movementStates.base;
 		}
 		wallJumpTimer--;
-		collision();
 		break;
 }
-
+collision();
 CheckIfCanJump();
 
 y += yVelocity;

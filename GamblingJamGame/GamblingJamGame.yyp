@@ -35,10 +35,12 @@
   "name":"GamblingJamGame",
   "resources":[
     {"id":{"name":"obj_collision","path":"objects/obj_collision/obj_collision.yy",},},
+    {"id":{"name":"obj_DeadlyObstical","path":"objects/obj_DeadlyObstical/obj_DeadlyObstical.yy",},},
     {"id":{"name":"obj_floor","path":"objects/obj_floor/obj_floor.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
     {"id":{"name":"MovementFunctions","path":"scripts/MovementFunctions/MovementFunctions.yy",},},
+    {"id":{"name":"spr_damageCollision","path":"sprites/spr_damageCollision/spr_damageCollision.yy",},},
     {"id":{"name":"spr_floor","path":"sprites/spr_floor/spr_floor.yy",},},
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
   ],
