@@ -11,6 +11,7 @@ switch(movementState)
 		Jump();
 		break;
 	case movementStates.wallHang:
+		xVelocity = facingDirection;
 		if -facingDirection ==  xMoveInput || !place_meeting(x+facingDirection, y, obj_collision){
 			movementState = movementStates.base;
 		}
@@ -23,6 +24,22 @@ switch(movementState)
 			movementState = movementStates.base;
 		}
 		wallJumpTimer--;
+		break;
+	case movementStates.stuck:
+		if keyboard_check_pressed(vk_space){
+			if stickyJumpCount >= 3{
+				WallJump();
+			}
+			stickyJumpCount++
+		}
+		break;
+	case movementStates.damageStun:
+		if currentIFrames < 0
+		{
+			movementState = movementStates.base;
+		}
+		currentIFrames--
+		Gravity();
 		break;
 }
 collision();

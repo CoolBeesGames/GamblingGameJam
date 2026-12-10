@@ -7,7 +7,9 @@ jumpForce = -16;
 enum movementStates{
 	base,
 	wallHang,
-	wallJump
+	wallJump,
+	stuck,
+	damageStun
 }
 movementState = movementStates.base;
 jumpPossible = false;
@@ -19,3 +21,10 @@ coyoteTime = 10;
 coyoteTimer = 0;
 wallJumpTime = 10;
 wallJumpTimer = 0;
+
+stickyJumpCount = 0;
+
+maxHealth = 5;
+currentHealth = 5;
+iFrames = 10;
+currentIFrames = 0;

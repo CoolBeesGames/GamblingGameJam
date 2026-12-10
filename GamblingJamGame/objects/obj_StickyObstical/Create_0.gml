@@ -1,0 +1,1 @@
+type = CollisionType.sticky
